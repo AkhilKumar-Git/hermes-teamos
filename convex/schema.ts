@@ -65,6 +65,7 @@ export default defineSchema({
     tools: v.array(v.string()),
     guardrails: v.array(v.string()),
     isActive: v.boolean(),
+    version: v.optional(v.string()),
     createdAt: v.string(),
   }).index("by_name", ["name"]),
   agentRuns: defineTable({
@@ -79,6 +80,8 @@ export default defineSchema({
     totalTokens: v.number(),
     totalCostUsd: v.number(),
     durationMs: v.number(),
+    agentVersion: v.optional(v.string()),
+    promptVersion: v.optional(v.string()),
   }).index("by_started_at", ["startedAt"]).index("by_teammate", ["teammateSlug"]),
   agentSteps: defineTable({
     runId: v.id("agentRuns"),
@@ -109,6 +112,7 @@ export default defineSchema({
     expected: v.string(),
     source: v.string(),
     tags: v.array(v.string()),
+    originatingRunId: v.optional(v.id("agentRuns")),
     createdAt: v.string(),
   }).index("by_workflow", ["workflow"]),
   evaluationResults: defineTable({

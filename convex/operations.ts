@@ -8,6 +8,8 @@ const systemRoles = [
   ["Player Card Writer", "Turns a verified result into a concise decision-ready Player Card update.", ["write Player Card"], ["Do not invent evidence"]],
   ["Policy & Escalation Specialist", "Applies the exception policy and creates an actionable founder escalation.", ["create alert", "send Telegram"], ["Escalate only policy exceptions", "Include full case context"]],
 ] as const;
+const AGENT_VERSION = "agents-v2";
+const PROMPT_VERSION = "readiness-v2";
 
 async function teammateBySlug(ctx: QueryCtx | MutationCtx, slug: string) {
   return await ctx.db.query("teammates").withIndex("by_slug", (q) => q.eq("slug", slug)).unique();
@@ -16,7 +18,7 @@ async function teammateBySlug(ctx: QueryCtx | MutationCtx, slug: string) {
 async function ensureSystemRoles(ctx: MutationCtx) {
   for (const [name, mission, tools, guardrails] of systemRoles) {
     const existing = await ctx.db.query("agentRoles").withIndex("by_name", (q) => q.eq("name", name)).unique();
-    if (!existing) await ctx.db.insert("agentRoles", { name, mission, tools: [...tools], guardrails: [...guardrails], isActive: true, createdAt: new Date().toISOString() });
+    if (!existing) await ctx.db.insert("agentRoles", { name, mission, tools: [...tools], guardrails: [...guardrails], isActive: true, version: AGENT_VERSION, createdAt: new Date().toISOString() });
   }
 }
 
@@ -54,7 +56,10 @@ export const recordReadinessWorkflow = mutation({
     const teammate = await teammateBySlug(ctx, args.teammateSlug);
     if (!teammate) throw new Error(`Unknown teammate slug: ${args.teammateSlug}`);
     await ensureSystemRoles(ctx);
-    const runId = await ctx.db.insert("agentRuns", { workflow: "readiness", status: "completed", teammateSlug: args.teammateSlug, inputSummary: args.transcript.slice(0, 500), managerPlan: args.managerPlan, outcome: args.recommendedNextStep, startedAt: args.startedAt, finishedAt: args.finishedAt, durationMs: args.durationMs, totalTokens: args.totalTokens, totalCostUsd: args.totalCostUsd });
+    const priorRuns = await ctx.db.query("agentRuns").withIndex("by_started_at").order("desc").take(20);
+    const comparable = priorRuns.filter((run) => run.workflow === "readiness");
+    const averageCost = comparable.length ? comparable.reduce((sum, run) => sum + run.totalCostUsd, 0) / comparable.length : 0;
+    const runId = await ctx.db.insert("agentRuns", { workflow: "readiness", status: "completed", teammateSlug: args.teammateSlug, inputSummary: args.transcript.slice(0, 500), managerPlan: args.managerPlan, outcome: args.recommendedNextStep, startedAt: args.startedAt, finishedAt: args.finishedAt, durationMs: args.durationMs, totalTokens: args.totalTokens, totalCostUsd: args.totalCostUsd, agentVersion: AGENT_VERSION, promptVersion: PROMPT_VERSION });
     const assignment = args.assignmentId ? await ctx.db.get(args.assignmentId) : (await ctx.db.query("learningAssignments").withIndex("by_teammate", (q) => q.eq("teammateId", teammate._id)).collect()).sort((a, b) => (b.assignedAt ?? b.expectedCompleteBy).localeCompare(a.assignedAt ?? a.expectedCompleteBy))[0];
     await ctx.db.insert("voiceCheckins", { teammateId: teammate._id, assignmentId: assignment?._id, transcript: args.transcript, score: args.score, band: args.band, summary: args.summary, coachingNotesMarkdown: args.coachingNotesMarkdown, gradingJson: args.gradingJson, spacedRepetitionPrompts: args.spacedRepetitionPrompts, createdAt: args.finishedAt });
     if (assignment) await ctx.db.patch(assignment._id, { status: args.escalated ? "needs_review" : "completed" });
@@ -65,8 +70,11 @@ export const recordReadinessWorkflow = mutation({
     }
     if (args.escalated) {
       await ctx.db.insert("alerts", { runId, severity: "high", kind: "readiness_exception", message: `${teammate.name} scored ${args.score}/100. ${args.recommendedNextStep}`, createdAt: args.finishedAt });
-      await ctx.db.insert("evaluationCases", { title: `Escalation: ${teammate.name} ${args.score}/100`, workflow: "readiness", input: args.transcript, expected: "Escalate with the concrete gap and a scoped coaching action.", source: "auto-captured exception", tags: ["production-failure", "readiness", args.band], createdAt: args.finishedAt });
+      await ctx.db.insert("evaluationCases", { title: `Escalation: ${teammate.name} ${args.score}/100`, workflow: "readiness", input: args.transcript, expected: "Escalate with the concrete gap and a scoped coaching action.", source: "auto-captured exception", tags: ["production-failure", "readiness", args.band], originatingRunId: runId, createdAt: args.finishedAt });
     }
+    if (averageCost > 0 && args.totalCostUsd >= averageCost * 3) await ctx.db.insert("alerts", { runId, severity: "high", kind: "cost_spike", message: `Run cost $${args.totalCostUsd.toFixed(4)} is at least 3× baseline $${averageCost.toFixed(4)}.`, createdAt: args.finishedAt });
+    if (args.totalCostUsd >= 0.1) await ctx.db.insert("alerts", { runId, severity: "high", kind: "cost_budget_exceeded", message: "Run exceeded the $0.10 L5 budget.", createdAt: args.finishedAt });
+    if (args.durationMs >= 60_000) await ctx.db.insert("alerts", { runId, severity: "high", kind: "latency_budget_exceeded", message: "Run exceeded the 60 second L5 latency budget.", createdAt: args.finishedAt });
     return { runId };
   },
 });
@@ -127,7 +135,7 @@ export const createAgentRole = mutation({
   handler: async (ctx, args) => {
     const existing = await ctx.db.query("agentRoles").withIndex("by_name", (q) => q.eq("name", args.name)).unique();
     if (existing) throw new Error("An agent role with this name already exists.");
-    return await ctx.db.insert("agentRoles", { ...args, isActive: true, createdAt: new Date().toISOString() });
+    return await ctx.db.insert("agentRoles", { ...args, isActive: true, version: AGENT_VERSION, createdAt: new Date().toISOString() });
   },
 });
 
@@ -154,8 +162,10 @@ export const listPlayerCards = query({
 });
 
 export const getRun = query({ args: { runId: v.id("agentRuns") }, handler: async (ctx, args) => ({ run: await ctx.db.get(args.runId), steps: await ctx.db.query("agentSteps").withIndex("by_run", (q) => q.eq("runId", args.runId)).collect(), alerts: await ctx.db.query("alerts").withIndex("by_run", (q) => q.eq("runId", args.runId)).collect() }) });
-export const listRuns = query({ args: {}, handler: async (ctx) => await ctx.db.query("agentRuns").withIndex("by_started_at").order("desc").take(50) });
+export const listRuns = query({ args: { search: v.optional(v.string()) }, handler: async (ctx, args) => { const runs = await ctx.db.query("agentRuns").withIndex("by_started_at").order("desc").take(100); const term = args.search?.trim().toLowerCase(); return term ? runs.filter((run) => `${run.workflow} ${run.teammateSlug ?? ""} ${run.inputSummary} ${run.outcome ?? ""} ${run.status}`.toLowerCase().includes(term)) : runs.slice(0, 50); } });
 export const listAgentRoles = query({ args: {}, handler: async (ctx) => await ctx.db.query("agentRoles").collect() });
 export const listEvaluationCases = query({ args: {}, handler: async (ctx) => await ctx.db.query("evaluationCases").collect() });
+export const listEvaluationResults = query({ args: {}, handler: async (ctx) => await ctx.db.query("evaluationResults").collect() });
+export const recordEvaluationResult = mutation({ args: { caseId: v.id("evaluationCases"), version: v.string(), passed: v.boolean(), actual: v.string() }, handler: async (ctx, args) => await ctx.db.insert("evaluationResults", { ...args, createdAt: new Date().toISOString() }) });
 export const listRewritesForTeammate = query({ args: { teammateSlug: v.string() }, handler: async (ctx, args) => { const teammate = await teammateBySlug(ctx, args.teammateSlug); if (!teammate) return []; return (await ctx.db.query("rewrites").withIndex("by_teammate", (q) => q.eq("teammateId", teammate._id)).collect()).sort((a, b) => b.createdAt.localeCompare(a.createdAt)); } });
 export const getRewrite = query({ args: { rewriteId: v.id("rewrites") }, handler: async (ctx, args) => await ctx.db.get(args.rewriteId) });
