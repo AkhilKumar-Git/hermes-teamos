@@ -89,6 +89,18 @@ export const createLearningAssignment = mutation({
   },
 });
 
+export const groundAssignmentsBySourceUrl = mutation({
+  args: { videoUrl: v.string(), sourceTranscript: v.string() },
+  handler: async (ctx, args) => {
+    if (args.sourceTranscript.trim().length < 500) throw new Error("Transcript is too short to ground an assignment.");
+    const assignments = await ctx.db.query("learningAssignments").collect();
+    const videoId = args.videoUrl.match(/[A-Za-z0-9_-]{11}/)?.[0];
+    const matching = assignments.filter((assignment) => assignment.videoUrl === args.videoUrl || (videoId && assignment.videoUrl.includes(videoId)));
+    for (const assignment of matching) await ctx.db.patch(assignment._id, { sourceTranscript: args.sourceTranscript.trim() });
+    return { updated: matching.length, transcriptChars: args.sourceTranscript.trim().length };
+  },
+});
+
 export const getTeammatePortal = query({
   args: { teammateSlug: v.string() },
   handler: async (ctx, args) => {

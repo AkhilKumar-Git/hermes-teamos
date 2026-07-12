@@ -17,7 +17,7 @@ export default async function AssignLoopPage() {
         <div className="assign-intro">
           <p className="kicker">New readiness loop</p>
           <h1>Assign once.<br />Watch proof land.</h1>
-          <p>The material appears in the teammate portal instantly. Their voice coach uses that exact source and your rubric. The completed conversation becomes a Player Card signal.</p>
+          <p>The material appears in the teammate portal instantly. Their chat coach uses the transcript saved in Convex plus your rubric. The completed conversation becomes a Player Card signal.</p>
           <div className="loop-outline" aria-label="Assignment loop steps">
             <span className="is-current">01 <b>Founder assigns real material</b></span>
             <span>02 <b>Teammate learns + talks it through</b></span>

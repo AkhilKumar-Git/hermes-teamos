@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       rubricMarkdown: String(body.rubricMarkdown || ""),
       sourceTranscript: cachedTranscript || String(body.sourceTranscript || ""),
     });
-    if (!assignment.sourceTranscript) return NextResponse.json({ error: "Paste the document/transcript content so the voice agent can be grounded in the actual material. The showcase YouTube URL is grounded automatically." }, { status: 400 });
+    if (!assignment.sourceTranscript) return NextResponse.json({ error: "Paste the document/transcript content so the chat agent can use the actual material. The showcase YouTube transcript is cached automatically." }, { status: 400 });
     const result = await convexClient().mutation(api.operations.createLearningAssignment, {
       teammateSlug: assignment.teammateSlug,
       videoTitle: assignment.videoTitle,
