@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Hermes for Teams / TeamOS",
-  description: "Voice-first employee intelligence layer for readiness, content, and Player Cards.",
+  description: "Living employee intelligence for readiness, coaching, Player Cards, and founder decisions.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
