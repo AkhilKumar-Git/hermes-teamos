@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Manrope', sans-serif; }
+  a { color: #003EC5; text-decoration: none; }
+  a:hover { color: #0079F3; text-decoration: underline; }
+</style>
+</helmet>
+<x-import component-from-global-scope="doc-page" from="./doc-page.js" size="{{ paper }}" margin="{{ marginSize }}" hint-size="850px,1100px">
+  <div style="font-family: 'Manrope', sans-serif; color: #2C3444; font-size: 14.5px; line-height: 1.62;">
+
+    <!-- ============ COVER BAND ============ -->
+    <div style="background: #07132D; color: #FFFFFF; margin: -0.75in -0.75in 36px -0.75in; padding: 52px 0.75in 44px 0.75in;" data-screen-label="Cover">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #99B2E8;">
+        <span>BUILDABLE LABS</span>
+        <span>VERSION 01 // JULY 2026</span>
+      </div>
+      <h1 style="font-size: 40px; line-height: 1.12; font-weight: 800; margin: 26px 0 14px 0; color: #FFFFFF; letter-spacing: -0.01em;">Brand Audit Report</h1>
+      <p style="margin: 0; max-width: 560px; color: #CCD8F3; font-size: 15px;">The current state of the Buildable Labs brand — its strengths and gaps — and the strategic pathway to build a complete, ownable identity that scales across your growing execution-first AI agency.</p>
+      <div style="display: flex; gap: 8px; margin-top: 24px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; border: 1px solid #3365D0; color: #99C9FA; padding: 5px 12px; border-radius: 999px;">EXECUTION-FIRST AI</span>
+        <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; border: 1px solid #394257; color: #9CA1AB; padding: 5px 12px; border-radius: 999px;">SOURCE: WEBSITE, STRATEGY DOCS, TEAM INPUT</span>
+      </div>
+    </div>
+
+    <!-- ============ 01 EXEC SUMMARY ============ -->
+    <div data-screen-label="Executive summary">
+      <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #0079F3; margin-bottom: 6px;">01 — EXECUTIVE SUMMARY</div>
+      <h2 style="font-size: 22px; font-weight: 800; color: #07132D; margin: 0 0 12px 0;">The verdict in four sentences</h2>
+      <p style="margin: 0 0 10px 0;">Buildable Labs has a <strong>clear strategic position</strong> ("execution-first AI agency") and a <strong>defensible competitive frame</strong> (architects who ship, not theorists or generalists) that few AI service firms articulate. The website messaging is direct and authentic.</p>
+      <p style="margin: 0 0 10px 0;">But it is a <strong>text-only brand</strong>. There is no visual identity system, no cohesive color palette, no typography rules, no imagery direction, no logo—nothing that makes the brand recognizable in a sea of AI agencies. The brand exists entirely in words.</p>
+      <p style="margin: 0 0 10px 0;">The strategic foundation is <strong>strong enough to build on</strong>: "execution-first," "ship & scale," "intelligent systems that transform how businesses operate"—these are genuine differentiators. The questionnaire will clarify audience nuance and verbal tone rules.</p>
+      <p style="margin: 0;">Recommended path: <strong>build a complete visual identity from scratch</strong> (logo, color, typography, imagery, patterns) that reinforces the execution-first positioning, then create the working templates and governance that turn it into a scalable system.</p>
+    </div>
+
+    <!-- ============ 02 SCOPE ============ -->
+    <div style="margin-top: 34px;" data-screen-label="Scope">
+      <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #0079F3; margin-bottom: 6px;">02 — SCOPE &amp; METHOD</div>
+      <h2 style="font-size: 22px; font-weight: 800; color: #07132D; margin: 0 0 12px 0;">What was reviewed</h2>
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 6px;"><strong>Buildable Labs website</strong> — www.buildablelabs.com, including homepage messaging, meta descriptions, and information architecture.</li>
+        <li style="margin-bottom: 6px;"><strong>Positioning and strategy</strong> — tagline ("Building AI Systems That Ship &amp; Scale"), value proposition ("execution-first AI agency"), and team context provided by founder.</li>
+        <li style="margin-bottom: 6px;"><strong>Comparative analysis</strong> — benchmarking against 8 agency brands (Tribe portfolio: LevelUp Labs, Atrium, Harken, NerdApply, Overclock, Morton Street, Areta, Superbiome) to identify best practices and gaps.</li>
+      </ul>
+      <p style="margin: 10px 0 0 0; font-size: 13px; color: #6A7181;">Not reviewed: internal documentation, pitch decks, social media profiles, or competitive landscape. These will inform subsequent design phases.</p>
+    </div>
+
+    <!-- ============ 03 SITUATION ============ -->
+    <div style="margin-top: 34px;" data-screen-label="Situation">
+      <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #0079F3; margin-bottom: 6px;">03 — CURRENT STATE: STRATEGY-FIRST, VISUALS-ABSENT</div>
+      <h2 style="font-size: 22px; font-weight: 800; color: #07132D; margin: 0 0 12px 0;">What exists today</h2>
+      <p style="margin: 0 0 12px 0;">Buildable Labs is in a rare position among AI agencies: it has articulated a clear strategic stance without yet building the visual system to reinforce it. This is actually <strong>the right order</strong> — strategy first, design second.</p>
+
+      <h3 style="font-size: 15px; font-weight: 700; color: #07132D; margin: 18px 0 6px 0;">Core mission (validated)</h3>
+      <p style="margin: 0;">A new-age studio combining human expertise with AI tooling to ship production-grade projects at speed. Services span custom builds, technical partnerships, corporate training (technical and leadership), enterprise AI consulting and transformation, and enterprise-grade automations. Future verticals: content production, in-house micro-SaaS products, and edtech.</p>
+
+      <h3 style="font-size: 15px; font-weight: 700; color: #07132D; margin: 18px 0 6px 0;">Positioning (reframed)</h3>
+      <p style="margin: 0;"><strong>Core claim:</strong> "Anything is buildable with the right human in place." <strong>Core strength:</strong> Critical thinking as the MOAT in an AI-driven world. <strong>Differentiation:</strong> Outcomes-based engagement (milestone payments, not time-and-materials), deep discovery and alignment before execution, founder-led architecture for every project, genuine partnership model (not transactional client relationships).</p>
+
+      <h3 style="font-size: 15px; font-weight: 700; color: #07132D; margin: 18px 0 6px 0;">Audience (multi-stakeholder, founder-led)</h3>
+      <p style="margin: 0;">Primary buyer varies by deal: CTOs, founders, CEOs, CMOs all engage. Founder is the architect and orchestrator on every project. No traditional "stakeholder management"—instead, outcomes and discovery calls align everyone upfront. Secondary stakeholders (engineering, product, finance) matter contextually. Organic origin: grew from mentorship at Outskill; early clients were students impressed by technical expertise and delivery trust.</p>
+
+      <h3 style="font-size: 15px; font-weight: 700; color: #07132D; margin: 18px 0 6px 0;">Visual identity (absent)</h3>
+      <p style="margin: 0;">No logo, no color palette, no typography system, no imagery direction, no pattern language. The website uses browser defaults and generic layout. There is nothing that would allow a potential client to recognize Buildable Labs in an email, a LinkedIn post, or a Figma file.</p>
+
+      <h3 style="font-size: 15px; font-weight: 700; color: #07132D; margin: 18px 0 6px 0;">Voice &amp; tone (validated and rich)</h3>
+      <p style="margin: 0;"><strong>Core personality:</strong> Research-driven, adaptable, first-principles thinking, human-in-the-loop, versatile, outcome-obsessed, transparent, partner-focused, diversified, specialist-led. <strong>What we reject:</strong> Transactional language, time-based thinking, generic claims, "out of the box" cliché, marketing spin, SOW-only rigidity. Tone varies contextually (founders hear different emphasis than technical teams), but core voice is consistent: serious, premium, no-hype, intelligence-first.</p>
+
+      <h3 style="font-size: 15px; font-weight: 700; color: #07132D; margin: 18px 0 6px 0;">Templates &amp; collateral (absent)</h3>
+      <p style="margin: 0;">No pitch deck template, no proposal one-pager, no email signature, no social media kit, no company avatars, no favicon, no LinkedIn cover, no data visualization standard. Every asset is built from scratch.</p>
+    </div>
+
+    <!-- ============ 04 SCORECARD ============ -->
+    <div style="margin-top: 34px;" data-screen-label="Scorecard">
+      <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #0079F3; margin-bottom: 6px;">04 — SCORECARD</div>
+      <h2 style="font-size: 22px; font-weight: 800; color: #07132D; margin: 0 0 12px 0;">Dimension-by-dimension rating</h2>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+        <thead>
+          <tr style="text-align: left; color: #07132D;">
+            <th style="padding: 8px 10px; border-bottom: 2px solid #07132D; font-weight: 700;">Dimension</th>
+            <th style="padding: 8px 10px; border-bottom: 2px solid #07132D; font-weight: 700; width: 64px;">Score</th>
+            <th style="padding: 8px 10px; border-bottom: 2px solid #07132D; font-weight: 700;">Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Brand strategy</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #003EC5;">9 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Clear mission, core belief ("critical thinking as MOAT"), differentiated positioning (outcomes-based, founder-led, partnership model), and organic growth story. Audience multi-stakeholder but well-understood. Missing: formal mission/vision/values deck.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Verbal identity</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #0079F3;">6 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Rich personality (research-driven, adaptable, first-principles, outcome-obsessed, transparent, partner-focused). Clear rejections (no transactional language, no marketing spin). Missing: formalized message houses per audience, boilerplate, tone variations for specific contexts.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Logo system</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #B42318;">0 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Completely absent. Direction clear: geometric mark, speed/experimentation/momentum, reusable across contexts, no B-letter reference, premium feel, not playful.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Color</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #B42318;">0 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Completely absent. Direction clear: medium blue (unexpected/bold) as primary, strong accent color, high contrast on black/white, premium not generic.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Typography</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #B42318;">0 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Completely absent. Pairing must feel modern, premium, and support both tech-forward and human-centered messaging.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Iconography &amp; pattern</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #B42318;">0 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">No icon system, no pattern language, no usage rules.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Visual asset world</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #B42318;">0 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Completely absent. Direction: story-driven, exploratory, hyper-polished. Must support content engine and social credibility. Benchmarks: Apple, Nike, Whoop, Bevel, Emergent, GrowthX, Zero1, AEOS.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Applications &amp; templates</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #B42318;">1 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Placeholder website only. Needed: outcomes-based pitch deck, one-pager, email signature, LinkedIn covers, story-driven social kit, company avatars, favicon, OG images, data-viz spec.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Motion</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #B42318;">0 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">No motion principles, animations, or interaction spec.</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">Governance</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace; color: #B42318;">0 / 10</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">No asset library, naming convention, versioning, or distribution rules.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============ 05 GAPS ============ -->
+    <div style="margin-top: 34px;" data-screen-label="Gap analysis">
+      <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #0079F3; margin-bottom: 6px;">05 — GAP ANALYSIS</div>
+      <h2 style="font-size: 22px; font-weight: 800; color: #07132D; margin: 0 0 12px 0;">What you don't have yet — and why it matters</h2>
+
+      <div style="border-left: 3px solid #003EC5; padding: 2px 0 2px 16px; margin-bottom: 14px;">
+        <strong style="color: #07132D;">1 · Build a visual identity that signals "new-age agency" and premium quality.</strong><br>
+        Logo must be geometric, signal speed/experimentation/forward momentum, avoid any B-letter hint, and be reusable across events and contexts (like Apple/Nike). Color should be medium blue with an unexpected, bold accent that pops on black/white. The visual world should evoke exploration and hyper-polish—thoughtful, world-class, nothing generic or AI-slop.
+      </div>
+      <div style="border-left: 3px solid #003EC5; padding: 2px 0 2px 16px; margin-bottom: 14px;">
+        <strong style="color: #07132D;">2 · Develop contextual messaging for different stakeholder types.</strong><br>
+        Founders hear different emphasis than CTOs or procurement teams. Voice is consistent (transparent, partner-focused, outcomes-driven) but message priority shifts. Need clear guidance for: prospect pitch, partner onboarding, leadership hiring, technical team conversations, press/content.
+      </div>
+      <div style="border-left: 3px solid #003EC5; padding: 2px 0 2px 16px; margin-bottom: 14px;">
+        <strong style="color: #07132D;">3 · Crystallize "critical thinking as MOAT" into brand positioning.</strong><br>
+        The belief that "anything is buildable with the right human in place" is core equity. This differentiates from pure-execution or pure-consulting competitors. It's about human + AI symbiosis, not AI replacing thought.
+      </div>
+      <div style="border-left: 3px solid #003EC5; padding: 2px 0 2px 16px; margin-bottom: 14px;">
+        <strong style="color: #07132D;">4 · Create the operating templates your business actually needs.</strong><br>
+        Pitch deck (outcomes-based framing), one-pager, email signature, LinkedIn covers, social media kit (story-driven, not generic), company avatars, favicon, OG images, data-visualization spec. These scale your brand across team growth from 10→50.
+      </div>
+      <div style="border-left: 3px solid #003EC5; padding: 2px 0 2px 16px; margin-bottom: 14px;">
+        <strong style="color: #07132D;">5 · Build for social credibility and content discoverability.</strong><br>
+        Visual identity must support your planned content engine: story-driven, thought-leadership, case studies, learning content. Assets should be optimized for mobile and web viewing, feel fresh and experimental but polished, and immediately signal "this is a different kind of agency."
+      </div>
+      <div style="border-left: 3px solid #003EC5; padding: 2px 0 2px 16px;">
+        <strong style="color: #07132D;">6 · Establish governance for a growing team.</strong><br>
+        As you scale from 10 to 30–50 people globally (US, UK, Dubai, GCC), the brand cannot live in your head. Need: shared asset library, naming conventions, usage guidelines, export access. Partners and new hires need clarity on what Buildable Labs looks and sounds like.
+      </div>
+    </div>
+
+    <!-- ============ 06 ROADMAP ============ -->
+    <div style="margin-top: 34px;" data-screen-label="Roadmap">
+      <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #0079F3; margin-bottom: 6px;">06 — ROADMAP</div>
+      <h2 style="font-size: 22px; font-weight: 800; color: #07132D; margin: 0 0 12px 0;">How we build the complete brand</h2>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+        <thead>
+          <tr style="text-align: left; color: #07132D;">
+            <th style="padding: 8px 10px; border-bottom: 2px solid #07132D; font-weight: 700; width: 90px;">Phase</th>
+            <th style="padding: 8px 10px; border-bottom: 2px solid #07132D; font-weight: 700;">Deliverable</th>
+            <th style="padding: 8px 10px; border-bottom: 2px solid #07132D; font-weight: 700;">Depends on</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace;">P0</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;"><strong>Strategy deck</strong> — formalize mission ("anything is buildable with the right human"), vision, values, core beliefs, audience personas (founder, CTO, CMO paths), competitive positioning, why Buildable Labs (not time/quality trade-off), success metrics</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">✓ Questionnaire complete</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace;">P1</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;"><strong>Brand Direction deck</strong> — 3–4 visual explorations (logo concepts, color systems, typography pairings, imagery direction, pattern language). Concept statement + rationale for each direction. Benchmark moodboards (Apple, Nike, Whoop, Bevel, Emergent, GrowthX, Zero1, AEOS). Founder picks winner.</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">P0</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace;">P2</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;"><strong>Brand Foundation guideline</strong> — 20–30 slide deck: strategy overview → logo (rationale, construction, lockups, sizing, clear space, do's/don'ts) → typography → color (palette, ramps, usage ratio, semantic tokens, WCAG contrast, accessibility surface cards) → iconography &amp; pattern → imagery world (production recipe for story-driven content) → applications (pitch, one-pager, social, profiles, LinkedIn, hero) → thank you</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">P1 final selection</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace;">P3</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;"><strong>Working templates</strong> — pitch deck (outcomes-based framing), one-pager/proposal, email signature, LinkedIn covers (3 variants), social media kit (4 story-driven layouts, mobile-optimized), company avatars system, favicon, OG images, data-visualization spec</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">P2</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace;">P4</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;"><strong>Verbal identity &amp; messaging</strong> — voice taxonomy (research-driven, adaptable, first-principles, outcome-focused, transparent), message houses per audience (founder pitch, CTO deep-dive, procurement focus, hiring/culture, press/thought leadership), boilerplate copy, tone guides, internal communication baseline</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">P0 + P1</td></tr>
+          <tr><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA; font-family: 'DM Mono', monospace;">P5</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;"><strong>Governance + shared asset library</strong> — Figma library with design tokens, naming conventions, asset organization, versioning, export access, usage guidelines for hires and partners, brand compliance rules. Built to scale with 10→50 team growth across US, UK, Dubai, GCC.</td><td style="padding: 7px 10px; border-bottom: 1px solid #E2E5EA;">P2–P4</td></tr>
+        </tbody>
+      </table>
+      <p style="margin: 14px 0 0 0;">P0 is complete (questionnaire answered). Ready to move to P1: Brand Direction deck with 3–4 visual explorations.</p>
+    </div>
+
+    <div style="margin-top: 40px; padding-top: 14px; border-top: 1px solid #E2E5EA; display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #9CA1AB;">
+      <span>BUILDABLE LABS — BRAND AUDIT</span>
+      <span>PREPARED IN-HOUSE // 2026</span>
+    </div>
+  </div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 920}, &quot;paper&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;letter&quot;, &quot;a4&quot;], &quot;default&quot;: &quot;letter&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Page&quot;}, &quot;marginSize&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;0.6in&quot;, &quot;0.75in&quot;, &quot;1in&quot;], &quot;default&quot;: &quot;0.75in&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Page&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      paper: this.props.paper ?? "letter",
+      marginSize: this.props.marginSize ?? "0.75in",
+    };
+  }
+}
+</script>
+</body>
+</html>

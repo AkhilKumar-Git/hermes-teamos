@@ -1,0 +1,36 @@
+{
+  "name": "teamos-hermes-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "convex:dev": "convex dev",
+    "seed:check": "node scripts/check-seed.mjs"
+  },
+  "dependencies": {
+    "@convex-dev/react-query": "latest",
+    "@elevenlabs/client": "latest",
+    "@elevenlabs/elevenlabs-js": "^2.57.0",
+    "convex": "latest",
+    "next": "latest",
+    "openai": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "typescript": "latest",
+    "vitest": "^4.1.10"
+  }
+}
