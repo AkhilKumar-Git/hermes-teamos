@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { api, convexClient } from "@/lib/convex";
 import { normalizeAssignmentInput } from "@/lib/assignment";
+import { buildTelegramAssignmentMessage, buildTelegramShareUrl } from "@/lib/telegramAssignment";
 
 async function cachedTranscriptFor(url: string) {
   if (!url.includes("cSOpT-vCXck")) return "";
@@ -39,7 +40,9 @@ export async function POST(req: NextRequest) {
       expectedCompleteBy: assignment.expectedCompleteBy,
       assignedVia: "founder_portal",
     });
-    return NextResponse.json({ ok: true, assignmentId: result.assignmentId, teammateName: result.teammateName, portalUrl: `/teammate/${assignment.teammateSlug}` }, { status: 201 });
+    const portalUrl = `/teammate/${assignment.teammateSlug}`;
+    const telegramMessage = buildTelegramAssignmentMessage({ teammateName: result.teammateName, title: assignment.videoTitle, confidenceGoal: assignment.confidenceGoal, expectedCompleteBy: assignment.expectedCompleteBy, portalUrl: new URL(portalUrl, req.nextUrl.origin).toString() });
+    return NextResponse.json({ ok: true, assignmentId: result.assignmentId, teammateName: result.teammateName, portalUrl, telegramShareUrl: buildTelegramShareUrl(telegramMessage) }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "assignment_failed" }, { status: 400 });
   }

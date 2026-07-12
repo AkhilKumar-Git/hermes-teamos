@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 type TeammateOption = { slug: string; name: string; currentRole: string };
-type AssignmentResult = { assignmentId: string; teammateName: string; portalUrl: string };
+type AssignmentResult = { assignmentId: string; teammateName: string; portalUrl: string; telegramShareUrl: string };
 
 export function LearningAssignmentForm({ teammates }: { teammates: TeammateOption[] }) {
   const [sourceType, setSourceType] = useState<"youtube" | "markdown">("youtube");
@@ -43,7 +43,7 @@ export function LearningAssignmentForm({ teammates }: { teammates: TeammateOptio
     }
   }
 
-  if (result) return <section className="assignment-form assignment-success" aria-live="polite"><div className="success-orbit"><span>✓</span></div><p className="kicker">Loop is live</p><h2>{result.teammateName} has the material.</h2><p>The assignment is now in their pending-learning section. The voice agent is grounded in the actual source and founder rubric—not a generic prompt.</p><div className="assignment-note"><span className="signal-green" /><p>Convex write complete · Voice brief prepared · Player Card linked</p></div><div className="form-actions"><button className="quiet-button" type="button" onClick={() => setResult(null)}>Assign another</button><Link className="dark-button" href={result.portalUrl}>Open {result.teammateName}&apos;s live portal <span>→</span></Link></div></section>;
+  if (result) return <section className="assignment-form assignment-success" aria-live="polite"><div className="success-orbit"><span>✓</span></div><p className="kicker">Loop is live</p><h2>{result.teammateName} has the material.</h2><p>The assignment is now in their pending-learning section. The voice agent is grounded in the actual source and founder rubric—not a generic prompt.</p><div className="assignment-note"><span className="signal-green" /><p>Convex write complete · Voice brief prepared · Structured Telegram path ready</p></div><div className="form-actions"><button className="quiet-button" type="button" onClick={() => setResult(null)}>Assign another</button><a className="quiet-button" href={result.telegramShareUrl} target="_blank" rel="noreferrer">Send via Telegram</a><Link className="dark-button" href={result.portalUrl}>Open {result.teammateName}&apos;s live portal <span>→</span></Link></div></section>;
 
   return <form className="assignment-form" onSubmit={submit}>
     <div className="form-heading"><div><p className="kicker">Assignment brief</p><h2>What should Hermes test?</h2></div><span className="form-step">Live workflow</span></div>
