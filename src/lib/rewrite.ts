@@ -40,7 +40,7 @@ export async function rewritePost(draft: string, personaLean = "builder-in-publi
 }
 
 function demoRewrite(draft: string, personaLean: string): RewriteResult {
-  const rewritten = `Most teams do not have an AI tooling problem.\n\nThey have a proof problem.\n\nA teammate watches a 77-minute masterclass. Everyone assumes they understood it. Then the project starts, and the gaps show up in the client build.\n\nThat is why we are building Hermes for Teams.\n\nNot a dashboard.\n\nA living Player Card that checks whether someone can actually apply what they learned. Voice check-in. Readiness score. Coaching notes. Founder escalation when things stall.\n\nThe future of lean teams is not more status updates.\n\nIt is proof loops.\n\nWould you trust a teammate based on attendance — or based on demonstrated readiness?`;
+  const rewritten = `Most teams do not have an AI tooling problem.\n\nThey have a proof problem.\n\nA teammate watches a 77-minute masterclass. Everyone assumes they understood it. Then the project starts, and the gaps show up in the client build.\n\nThat is why we are building TeamOS for Teams.\n\nNot a dashboard.\n\nA living Player Card that checks whether someone can actually apply what they learned. Voice check-in. Readiness score. Coaching notes. Founder escalation when things stall.\n\nThe future of lean teams is not more status updates.\n\nIt is proof loops.\n\nWould you trust a teammate based on attendance — or based on demonstrated readiness?`;
   return {
     rewritten,
     beforeScore: 52,

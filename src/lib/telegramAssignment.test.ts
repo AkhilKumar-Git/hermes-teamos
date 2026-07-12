@@ -13,7 +13,7 @@ describe("buildTelegramAssignmentMessage", () => {
 
     expect(message).toContain("📚 New learning path for Ananya");
     expect(message).toContain("1. Learn the assigned material");
-    expect(message).toContain("2. Complete the Hermes voice check");
+    expect(message).toContain("2. Complete the TeamOS voice check");
     expect(message).toContain("3. Review coaching notes and next steps");
     expect(message).toContain("https://team.example/teammate/ananya");
   });

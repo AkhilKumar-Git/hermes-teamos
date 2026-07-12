@@ -3,7 +3,7 @@ import { teammatesSeed } from "@/data/teammates";
 import { computeFlags } from "@/lib/flags";
 
 const liveCapabilities = [
-  { number: "01", title: "Assign real material", copy: "Send a YouTube lesson or document. Hermes stores the source, rubric, deadline, and teammate context as one durable assignment." },
+  { number: "01", title: "Assign real material", copy: "Send a YouTube lesson or document. TeamOS stores the source, rubric, deadline, and teammate context as one durable assignment." },
   { number: "02", title: "Test applied understanding", copy: "A source-grounded chat probes decisions, edge cases, and verification—not trivia or self-reported confidence." },
   { number: "03", title: "Turn proof into action", copy: "Readiness scores, coaching notes, spaced repetition, founder alerts, and evaluation cases land automatically." },
 ];
@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <main className="launch-page">
       <nav className="launch-nav landing-reveal">
-        <Link className="brand-mark" href="/"><span className="brand-sigil">H</span><span>Hermes</span></Link>
+        <Link className="brand-mark" href="/"><span className="brand-sigil">T</span><span>TeamOS</span></Link>
         <span className="nav-context">Employee intelligence for lean teams</span>
         <div className="landing-nav-links"><a href="#how-it-works">How it works</a><a href="#roadmap">Roadmap</a></div>
         <Link className="nav-cta" href="/founder">Enter live workspace <span>→</span></Link>
@@ -30,7 +30,7 @@ export default function Home() {
           <div className="landing-status"><i className="signal-green" /> Live product · real workflows</div>
           <p className="kicker">TeamOS / Founder intelligence</p>
           <h1>Know what your team can <em>actually</em> do.</h1>
-          <p className="hero-subcopy">Hermes turns learning, work, and coaching into living evidence. So founders can see who is ready, where support is needed, and what should happen next—without adding another reporting ritual.</p>
+          <p className="hero-subcopy">TeamOS turns learning, work, and coaching into living evidence. So founders can see who is ready, where support is needed, and what should happen next—without adding another reporting ritual.</p>
           <div className="hero-actions"><Link className="dark-button" href="/founder">Explore the command room <span>→</span></Link><Link className="text-button" href="/teammate/ananya">Try the teammate flow <span>↗</span></Link></div>
           <div className="hero-proof-row"><span><b>Source-grounded</b> learning checks</span><span><b>Durable</b> Player Cards</span><span><b>Exception-only</b> escalation</span></div>
         </div>
@@ -44,11 +44,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="loop-strip landing-ticker" aria-label="Hermes product loop"><span>Assign</span><i>→</i><span>Ground</span><i>→</i><span>Test</span><i>→</i><span>Coach</span><i>→</i><span>Escalate exceptions</span><p>Proof, not performance theatre.</p></section>
+      <section className="loop-strip landing-ticker" aria-label="TeamOS product loop"><span>Assign</span><i>→</i><span>Ground</span><i>→</i><span>Test</span><i>→</i><span>Coach</span><i>→</i><span>Escalate exceptions</span><p>Proof, not performance theatre.</p></section>
 
       <section className="landing-problem">
         <p className="kicker">The management gap</p>
-        <div className="landing-problem-grid"><h2>Most team systems track activity.<br />Hermes tracks <em>readiness.</em></h2><div><p>Lean teams cannot afford to discover a capability gap after the client call, launch, or deadline.</p><p>Hermes creates a continuous loop between what someone learns, how they apply it, the support they need, and the decisions a founder has to make.</p></div></div>
+        <div className="landing-problem-grid"><h2>Most team systems track activity.<br />TeamOS tracks <em>readiness.</em></h2><div><p>Lean teams cannot afford to discover a capability gap after the client call, launch, or deadline.</p><p>TeamOS creates a continuous loop between what someone learns, how they apply it, the support they need, and the decisions a founder has to make.</p></div></div>
       </section>
 
       <section className="landing-workflow" id="how-it-works">
@@ -69,7 +69,7 @@ export default function Home() {
 
       <section className="landing-cta"><div className="landing-cta-orbit" aria-hidden="true"><span /><span /></div><p className="kicker kicker-lime">Test the product</p><h2>Don’t take the promise on faith.<br />Run the loop.</h2><p>Assign material, complete a grounded check, and watch the evidence land in the founder workspace.</p><div><Link className="lime-button" href="/founder/assign">Create a live assignment <span>→</span></Link><Link className="landing-ghost-link" href="/ops">Inspect operations & evals ↗</Link></div></section>
 
-      <footer className="launch-footer"><span>HERMES / TEAMOS</span><p>Living employee intelligence for teams that move.</p><div><a href="#how-it-works">Product</a><a href="#roadmap">Roadmap</a><Link href="/founder">Open workspace →</Link></div></footer>
+      <footer className="launch-footer"><span>TEAMOS</span><p>Living employee intelligence for teams that move.</p><div><a href="#how-it-works">Product</a><a href="#roadmap">Roadmap</a><Link href="/founder">Open workspace →</Link></div></footer>
     </main>
   );
 }

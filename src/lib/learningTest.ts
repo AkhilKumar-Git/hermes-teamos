@@ -12,5 +12,5 @@ export function fallbackLearningQuestion(index: number, title: string, rubric: s
 }
 
 export function transcriptFromMessages(messages: TestMessage[]) {
-  return messages.map((message) => `${message.role === "assistant" ? "Hermes" : "Teammate"}: ${message.content}`).join("\n\n");
+  return messages.map((message) => `${message.role === "assistant" ? "TeamOS" : "Teammate"}: ${message.content}`).join("\n\n");
 }

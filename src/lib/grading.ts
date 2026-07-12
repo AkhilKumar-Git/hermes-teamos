@@ -46,7 +46,7 @@ export async function gradeTranscript({ transcript, teammateName, referenceMater
     const response = await client.chat.completions.create({
       model,
       messages: [
-        { role: "system", content: "You are Hermes, a founder-only readiness evaluator. Score practical application, reasoning, trade-offs, correction recovery, and deployment risk. Return only one valid JSON object with exactly these keys: score (integer 0-100, never a string or fraction), band (confident|partial_understanding|needs_follow_up), confidence_to_apply, summary, strengths (string array), gaps (string array), weaknesses (string array), thinking_style, logic_reasoning_score (integer 0-10), directness_score (integer 0-10), possible_circumvention (boolean), misunderstandings_corrected (string array), spaced_repetition_prompts (string array), recommended_next_step, coaching_notes_markdown." },
+        { role: "system", content: "You are TeamOS, a founder-only readiness evaluator. Score practical application, reasoning, trade-offs, correction recovery, and deployment risk. Return only one valid JSON object with exactly these keys: score (integer 0-100, never a string or fraction), band (confident|partial_understanding|needs_follow_up), confidence_to_apply, summary, strengths (string array), gaps (string array), weaknesses (string array), thinking_style, logic_reasoning_score (integer 0-10), directness_score (integer 0-10), possible_circumvention (boolean), misunderstandings_corrected (string array), spaced_repetition_prompts (string array), recommended_next_step, coaching_notes_markdown." },
         { role: "user", content: prompt },
       ],
       response_format: { type: "json_object" },

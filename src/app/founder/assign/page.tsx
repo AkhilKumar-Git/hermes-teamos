@@ -10,7 +10,7 @@ export default async function AssignLoopPage() {
   return (
     <main className="assign-page">
       <header className="assign-nav">
-        <Link className="brand-mark" href="/founder"><span className="brand-sigil">H</span><span>Hermes</span></Link>
+        <Link className="brand-mark" href="/founder"><span className="brand-sigil">T</span><span>TeamOS</span></Link>
         <Link className="text-button" href="/founder">← Back to command room</Link>
       </header>
       <section className="assign-shell">
@@ -21,7 +21,7 @@ export default async function AssignLoopPage() {
           <div className="loop-outline" aria-label="Assignment loop steps">
             <span className="is-current">01 <b>Founder assigns real material</b></span>
             <span>02 <b>Teammate learns + talks it through</b></span>
-            <span>03 <b>Hermes grades and writes the Player Card</b></span>
+            <span>03 <b>TeamOS grades and writes the Player Card</b></span>
           </div>
         </div>
         <LearningAssignmentForm teammates={teammates} />

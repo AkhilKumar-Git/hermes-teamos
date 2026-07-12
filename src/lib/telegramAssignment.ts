@@ -17,7 +17,7 @@ export function buildTelegramAssignmentMessage(assignment: TelegramAssignment) {
     "",
     "Learning path",
     "1. Learn the assigned material",
-    "2. Complete the Hermes voice check",
+    "2. Complete the TeamOS voice check",
     "3. Review coaching notes and next steps",
     "",
     `Open assignment: ${assignment.portalUrl}`,
