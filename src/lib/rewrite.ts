@@ -8,6 +8,12 @@ export type RewriteResult = {
   notes: string[];
 };
 
+export function normalizeRewriteScore(value: unknown) {
+  const match = String(value ?? "0").match(/\d+(?:\.\d+)?/);
+  const raw = match ? Number(match[0]) : 0;
+  return Math.round(Math.max(0, Math.min(100, raw <= 10 ? raw * 10 : raw)));
+}
+
 export async function rewritePost(draft: string, personaLean = "builder-in-public"): Promise<RewriteResult> {
   if (!process.env.OPENAI_API_KEY) return demoRewrite(draft, personaLean);
 
@@ -16,12 +22,21 @@ export async function rewritePost(draft: string, personaLean = "builder-in-publi
   const response = await client.chat.completions.create({
     model,
     messages: [
-      { role: "system", content: "Rewrite LinkedIn drafts in Buildable Labs voice: execution-first, premium, no-hype, proof-driven. Blend Vaibhav practicality, Warikoo clarity, and Zero1 myth-busting. Return JSON with rewritten, beforeScore, afterScore, delta, notes." },
+      { role: "system", content: "Rewrite LinkedIn drafts in Buildable Labs voice: execution-first, premium, no-hype, proof-driven. Use a sharp story or contrarian opening, short rhythmic paragraphs, concrete proof, and an invitation-style CTA. Preserve the author's real claim and avoid generic AI language. Return JSON with rewritten, beforeScore, afterScore, delta, notes. All scores must be integers on a 0-100 scale." },
       { role: "user", content: `Persona lean: ${personaLean}\n\nDraft:\n${draft}` },
     ],
     response_format: { type: "json_object" },
   });
-  return JSON.parse(response.choices[0]?.message?.content || "{}");
+  const parsed = JSON.parse(response.choices[0]?.message?.content || "{}");
+  const beforeScore = normalizeRewriteScore(parsed.beforeScore);
+  const afterScore = normalizeRewriteScore(parsed.afterScore);
+  return {
+    rewritten: String(parsed.rewritten || draft),
+    beforeScore,
+    afterScore,
+    delta: Math.max(0, afterScore - beforeScore),
+    notes: Array.isArray(parsed.notes) ? parsed.notes.map(String) : ["Sharpened structure, specificity, and Buildable voice."],
+  };
 }
 
 function demoRewrite(draft: string, personaLean: string): RewriteResult {
