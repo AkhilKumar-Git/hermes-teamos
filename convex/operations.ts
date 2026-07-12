@@ -89,14 +89,50 @@ export const createLearningAssignment = mutation({
   },
 });
 
+export const createTeammate = mutation({
+  args: {
+    name: v.string(),
+    currentRole: v.string(),
+    personaLean: v.string(),
+    monthlyPostTarget: v.number(),
+    currentSkillFocus: v.string(),
+    founderNotes: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const cleanName = args.name.trim();
+    const cleanRole = args.currentRole.trim();
+    if (cleanName.length < 2) throw new Error("Enter the teammate’s name.");
+    if (cleanRole.length < 2) throw new Error("Enter their current role.");
+    const baseSlug = cleanName.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 48);
+    if (!baseSlug) throw new Error("Use letters or numbers in the teammate’s name.");
+    let slug = baseSlug;
+    let suffix = 2;
+    while (await teammateBySlug(ctx, slug)) slug = `${baseSlug}-${suffix++}`;
+    const teammateId = await ctx.db.insert("teammates", {
+      slug,
+      name: cleanName,
+      currentRole: cleanRole,
+      personaLean: args.personaLean,
+      monthlyPostTarget: args.monthlyPostTarget,
+      maxDaysWithoutPost: 7,
+      currentSkillFocus: args.currentSkillFocus.trim() || "Set during the first readiness loop",
+      founderNotes: args.founderNotes?.trim() || undefined,
+      createdAt: new Date().toISOString(),
+    });
+    return { teammateId, slug, name: cleanName, currentRole: cleanRole };
+  },
+});
+
 export const groundAssignmentsBySourceUrl = mutation({
-  args: { videoUrl: v.string(), sourceTranscript: v.string() },
+  args: { videoUrl: v.string(), sourceTranscript: v.string(), videoTitle: v.optional(v.string()) },
   handler: async (ctx, args) => {
     if (args.sourceTranscript.trim().length < 500) throw new Error("Transcript is too short to ground an assignment.");
     const assignments = await ctx.db.query("learningAssignments").collect();
-    const videoId = args.videoUrl.match(/[A-Za-z0-9_-]{11}/)?.[0];
-    const matching = assignments.filter((assignment) => assignment.videoUrl === args.videoUrl || (videoId && assignment.videoUrl.includes(videoId)));
-    for (const assignment of matching) await ctx.db.patch(assignment._id, { sourceTranscript: args.sourceTranscript.trim() });
+    const parsed = new URL(args.videoUrl);
+    const videoId = parsed.hostname.replace(/^www\./, "") === "youtu.be" ? parsed.pathname.slice(1).split("/")[0] : parsed.searchParams.get("v");
+    if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) throw new Error("A valid YouTube video URL is required.");
+    const matching = assignments.filter((assignment) => assignment.videoUrl.includes(videoId));
+    for (const assignment of matching) await ctx.db.patch(assignment._id, { sourceTranscript: args.sourceTranscript.trim(), ...(args.videoTitle ? { videoTitle: args.videoTitle } : {}) });
     return { updated: matching.length, transcriptChars: args.sourceTranscript.trim().length };
   },
 });

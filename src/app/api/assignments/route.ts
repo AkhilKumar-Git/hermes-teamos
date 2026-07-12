@@ -1,33 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { api, convexClient } from "@/lib/convex";
 import { normalizeAssignmentInput } from "@/lib/assignment";
 import { buildTelegramAssignmentMessage, buildTelegramShareUrl } from "@/lib/telegramAssignment";
-
-async function cachedTranscriptFor(url: string) {
-  if (!url.includes("cSOpT-vCXck")) return "";
-  const raw = await readFile(path.join(process.cwd(), "youtube-transcript-cSOpT-vCXck.json"), "utf8");
-  const parsed = JSON.parse(raw) as { full_text?: string };
-  return parsed.full_text || "";
-}
+import { resolveShowcaseSource } from "@/lib/sourceGrounding";
+import { fetchYoutubeTranscript } from "@/lib/youtubeTranscript";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const sourceUrl = String(body.sourceUrl || "");
-    const cachedTranscript = body.sourceType === "youtube" ? await cachedTranscriptFor(sourceUrl) : "";
+    const resolvedSource = resolveShowcaseSource(sourceUrl, String(body.title || ""));
+    const sourceTranscript = body.sourceType === "youtube"
+      ? await fetchYoutubeTranscript(sourceUrl, process.env.SCRAPECREATORS_API_KEY || "")
+      : String(body.sourceTranscript || "");
     const assignment = normalizeAssignmentInput({
       teammateSlug: String(body.teammateSlug || ""),
       sourceType: body.sourceType === "markdown" || body.sourceType === "transcript" || body.sourceType === "srt" ? body.sourceType : "youtube",
       sourceUrl,
-      title: String(body.title || ""),
+      title: resolvedSource.title,
       expectedCompleteBy: String(body.expectedCompleteBy || ""),
       confidenceGoal: String(body.confidenceGoal || ""),
       rubricMarkdown: String(body.rubricMarkdown || ""),
-      sourceTranscript: cachedTranscript || String(body.sourceTranscript || ""),
+      sourceTranscript,
     });
-    if (!assignment.sourceTranscript) return NextResponse.json({ error: "Paste the document/transcript content so the chat agent can use the actual material. The showcase YouTube transcript is cached automatically." }, { status: 400 });
+    if (!assignment.sourceTranscript) return NextResponse.json({ error: "Paste the document/transcript content so the chat agent can use the actual material." }, { status: 400 });
     const result = await convexClient().mutation(api.operations.createLearningAssignment, {
       teammateSlug: assignment.teammateSlug,
       videoTitle: assignment.videoTitle,

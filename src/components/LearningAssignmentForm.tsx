@@ -5,9 +5,12 @@ import { useState } from "react";
 
 type TeammateOption = { slug: string; name: string; currentRole: string };
 type AssignmentResult = { assignmentId: string; teammateName: string; portalUrl: string; telegramShareUrl: string };
+type CreatedTeammate = { teammate: { slug: string; name: string; currentRole: string } };
+const NEW_MEMBER_VALUE = "__new_member__";
 
 export function LearningAssignmentForm({ teammates }: { teammates: TeammateOption[] }) {
   const [sourceType, setSourceType] = useState<"youtube" | "markdown">("youtube");
+  const [selectedTeammate, setSelectedTeammate] = useState(teammates[0]?.slug ?? NEW_MEMBER_VALUE);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AssignmentResult | null>(null);
@@ -19,11 +22,32 @@ export function LearningAssignmentForm({ teammates }: { teammates: TeammateOptio
     setResult(null);
     const form = new FormData(event.currentTarget);
     try {
+      let teammateSlug = String(form.get("teammateSlug") || "");
+      let createdTeammate: CreatedTeammate["teammate"] | null = null;
+      if (teammateSlug === NEW_MEMBER_VALUE) {
+        const memberResponse = await fetch("/api/teammates", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            name: form.get("newMemberName"),
+            currentRole: form.get("newMemberRole"),
+            personaLean: form.get("newMemberPersonaLean"),
+            monthlyPostTarget: form.get("newMemberMonthlyPostTarget"),
+            currentSkillFocus: form.get("newMemberSkillFocus"),
+            founderNotes: form.get("newMemberFounderNotes"),
+          }),
+        });
+        const memberPayload = await memberResponse.json();
+        if (!memberResponse.ok) throw new Error(memberPayload.error || "The teammate could not be created.");
+        if (!memberPayload.teammate?.slug) throw new Error("The teammate was created without a usable workspace identifier.");
+        createdTeammate = memberPayload.teammate;
+        teammateSlug = memberPayload.teammate.slug;
+      }
       const response = await fetch("/api/assignments", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          teammateSlug: form.get("teammateSlug"),
+          teammateSlug,
           sourceType,
           sourceUrl: form.get("sourceUrl"),
           title: form.get("title"),
@@ -34,7 +58,7 @@ export function LearningAssignmentForm({ teammates }: { teammates: TeammateOptio
         }),
       });
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || "Assignment could not be created.");
+      if (!response.ok) throw new Error(createdTeammate ? `${createdTeammate.name} was added, but the assignment could not be created: ${payload.error || "try again"}` : payload.error || "Assignment could not be created.");
       setResult(payload);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Assignment could not be created.");
@@ -47,8 +71,9 @@ export function LearningAssignmentForm({ teammates }: { teammates: TeammateOptio
 
   return <form className="assignment-form" onSubmit={submit}>
     <div className="form-heading"><div><p className="kicker">Assignment brief</p><h2>What should Hermes test?</h2></div><span className="form-step">Live workflow</span></div>
-    <label className="field-label">Teammate<select required name="teammateSlug" defaultValue="ananya"><option value="" disabled>Select a teammate</option>{teammates.map((teammate) => <option key={teammate.slug} value={teammate.slug}>{teammate.name} — {teammate.currentRole}</option>)}</select></label>
-    <label className="field-label">Learning material<div className="source-toggle"><button type="button" className={sourceType === "youtube" ? "selected" : ""} onClick={() => setSourceType("youtube")}>YouTube</button><button type="button" className={sourceType === "markdown" ? "selected" : ""} onClick={() => setSourceType("markdown")}>Document</button></div></label>
+    <label className="field-label">Teammate<select required name="teammateSlug" value={selectedTeammate} onChange={(event) => setSelectedTeammate(event.target.value)}><option value="" disabled>Select a teammate</option>{teammates.map((teammate) => <option key={teammate.slug} value={teammate.slug}>{teammate.name} — {teammate.currentRole}</option>)}<option value={NEW_MEMBER_VALUE}>＋ Add a new teammate…</option></select></label>
+    {selectedTeammate === NEW_MEMBER_VALUE && <fieldset className="new-member-fields"><legend><span>New teammate</span><small>They will be ready to receive this assignment immediately.</small></legend><div className="two-fields"><label className="field-label">Full name<input required name="newMemberName" autoComplete="name" placeholder="e.g. Rhea Shah" /></label><label className="field-label">Current role<input required name="newMemberRole" placeholder="e.g. AI Delivery Associate" /></label></div><div className="two-fields"><label className="field-label">Creator persona<select required name="newMemberPersonaLean" defaultValue="technical educator"><option>builder-in-public</option><option>technical educator</option><option>operator/founder</option><option>contrarian analyst</option><option>customer storyteller</option></select></label><label className="field-label">Monthly post target<input required name="newMemberMonthlyPostTarget" type="number" min="0" max="31" defaultValue="8" /></label></div><label className="field-label">Initial growth focus<input required name="newMemberSkillFocus" placeholder="e.g. AI implementation and client handoffs" /></label><label className="field-label">Founder context <small>Optional</small><textarea name="newMemberFounderNotes" placeholder="Anything Hermes should know before their first loop?" /></label></fieldset>}
+    <label className="field-label">Learning material<div className="source-toggle"><button type="button" className={sourceType === "youtube" ? "selected" : ""} onClick={() => setSourceType("youtube")}>YouTube</button><button type="button" className={sourceType === "markdown" ? "selected" : ""} onClick={() => setSourceType("markdown")}>Document</button></div>{sourceType === "youtube" && <small>Hermes fetches and saves this video&apos;s live transcript when you assign it.</small>}</label>
     <label className="field-label">Title<input required name="title" defaultValue="Claude Code Can Build Anything — applied agent workflows" /></label>
     {sourceType === "youtube" && <label className="field-label">YouTube URL<input required name="sourceUrl" defaultValue="https://youtu.be/cSOpT-vCXck?si=5K3K3YhUlSut1uiz" /></label>}
     {sourceType === "markdown" && <><input type="hidden" name="sourceUrl" value="" /><label className="field-label">Document / transcript<textarea required name="sourceTranscript" placeholder="Paste markdown, a transcript, or document text. Hermes will ground the chat in this content." /></label></>}
